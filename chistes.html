@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuck Norris Jokes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #e6f0fa;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #16c481;
+      font-weight: 600;
+    }
+    #carta {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    #chiste {
+      padding: 25px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      font-size: 18px;
+      color: #15c6d6;
+      max-width: 600px;
+      line-height: 1.6;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+      font-weight: 400;
+    }
+    button {
+      background-color: #10cf8c;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    button:hover {
+      background-color: #1eaf3d;
+    }
+  </style>
+</head>
+<body>
+  <h1> Chistes Generados</h1>
+  <button id="btn">Obtener un chiste</button>
+  <div id="carta">
+    <div id="chiste">Clic al boton</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn")
+    const chiste = document.getElementById("chiste")
+
+    btn.addEventListener("click", async () => {
+      try {
+        chiste.style.opacity = 0
+        const r = await fetch("https://api.chucknorris.io/jokes/random")
+        const d = await r.json()
+        setTimeout(() => {
+          chiste.textContent = d.value
+          chiste.style.opacity = 1
+        }, 600)
+      } catch (e) {
+        chiste.textContent = "Error al obtener el chiste."
+        chiste.style.opacity = 1
+      }
+    })
+  </script>
+</body>
+</html>
